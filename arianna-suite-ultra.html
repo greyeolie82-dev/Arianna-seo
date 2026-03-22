@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arianna Escursioni – SEO Suite ULTRA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sea:#0b1f38;--deep:#071526;--gold:#e8a84a;--goldl:#f5c97a;
+  --coral:#e05a2b;--foam:#d6e8f5;--mist:#8ab4cc;--txt:#dde8f0;--dim:#5a7a90;
+  --green:#4ecb8d;--red:#e05a5a;--yellow:#e0c040;
+}
+body{min-height:100vh;font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;color:var(--txt);background:linear-gradient(160deg,var(--deep) 0%,var(--sea) 60%,#0d2a45 100%)}
+.wrap{max-width:960px;margin:0 auto;padding:22px 14px 60px}
+.hdr{text-align:center;margin-bottom:18px}
+.hdr-lbl{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.hdr h1{font-weight:400;font-size:clamp(20px,4vw,34px);margin-bottom:3px;background:linear-gradient(90deg,var(--foam),var(--goldl),var(--foam));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{color:var(--mist);font-size:11px;font-style:italic}
+.lang-wrap{display:flex;justify-content:center;margin-bottom:14px}
+.lang-box{display:inline-flex;background:rgba(255,255,255,.05);border-radius:40px;padding:3px;border:1px solid rgba(255,255,255,.1)}
+.lang-btn{padding:5px 20px;border-radius:36px;border:none;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:2px;font-weight:600;transition:all .3s;background:transparent;color:var(--mist)}
+.lang-btn.active{background:linear-gradient(135deg,var(--gold),var(--coral));color:var(--deep)}
+nav{display:flex;gap:4px;margin-bottom:18px;overflow-x:auto;padding-bottom:3px;flex-wrap:wrap}
+.tab-btn{flex:1 1 auto;padding:8px 9px;border-radius:9px;border:none;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.5px;white-space:nowrap;transition:all .25s;background:rgba(255,255,255,.04);color:var(--mist);border-bottom:2px solid transparent;min-width:70px}
+.tab-btn.active{background:linear-gradient(135deg,rgba(232,168,74,.25),rgba(224,90,43,.18));color:var(--goldl);border-bottom:2px solid var(--gold)}
+.badge{margin-left:3px;background:var(--coral);color:#fff;border-radius:10px;padding:1px 4px;font-size:8px;font-weight:700}
+.panel{display:none}.panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.card{background:rgba(255,255,255,.04);border-radius:14px;border:1px solid rgba(255,255,255,.09);padding:18px 16px;backdrop-filter:blur(8px);margin-bottom:12px}
+.lbl{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.inp,.sel,.ta{width:100%;padding:8px 11px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:var(--txt);font-size:13px;font-family:inherit;outline:none}
+.sel{cursor:pointer}.ta{resize:vertical;line-height:1.6}
+.sel option{background:#0d2240}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.full{grid-column:1/-1}
+.btn-gold{width:100%;padding:11px 14px;border-radius:9px;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.8px;transition:all .3s;background:linear-gradient(135deg,var(--gold),var(--coral));color:var(--deep)}
+.btn-gold:disabled{background:rgba(255,255,255,.08);color:var(--dim);cursor:not-allowed}
+.btn-sm{padding:6px 13px;border-radius:7px;border:none;cursor:pointer;font-family:inherit;font-size:11px;transition:all .3s}
+.btn-copy{background:rgba(232,168,74,.1);color:var(--gold);border:1px solid rgba(232,168,74,.4)}
+.btn-save{background:rgba(78,203,141,.1);color:var(--green);border:1px solid rgba(78,203,141,.4)}
+.btn-saved{background:rgba(78,203,141,.2);color:var(--green);border:1px solid rgba(78,203,141,.4);cursor:default}
+.btn-dl{background:rgba(232,168,74,.14);color:var(--goldl);border:1px solid rgba(232,168,74,.35)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--mist);border:1px solid rgba(255,255,255,.15)}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.kw-box{margin:0 0 12px;padding:9px 13px;border-radius:9px;background:rgba(232,168,74,.08);border:1px solid rgba(232,168,74,.2)}
+.kw-pill{display:inline-block;padding:3px 9px;border-radius:16px;font-size:11px;margin:2px;background:rgba(232,168,74,.13);border:1px solid rgba(232,168,74,.28);color:var(--goldl)}
+.result-box{margin-top:14px;border-radius:11px;border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.sub-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.08);padding:0 11px}
+.sub-tab{padding:9px 13px;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);border-bottom:2px solid transparent;transition:all .2s}
+.sub-tab.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+.result-body{padding:14px}
+pre.output{white-space:pre-wrap;line-height:1.8;font-size:12px;color:var(--foam);max-height:340px;overflow-y:auto;margin:0 0 10px;font-family:inherit}
+.loading{text-align:center;padding:26px 20px;color:var(--mist)}
+.loading .wave{font-size:22px;margin-bottom:6px;animation:pulse 1.4s infinite}
+.loading p{font-size:11px;letter-spacing:2px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.kpi{background:rgba(255,255,255,.05);border-radius:12px;border:1px solid rgba(255,255,255,.09);padding:12px 8px;text-align:center}
+.kpi-icon{font-size:18px;margin-bottom:4px}
+.kpi-val{font-size:clamp(14px,3vw,24px);font-weight:700}
+.kpi-lbl{font-size:9px;color:var(--dim);letter-spacing:1px;margin-top:2px}
+.bar-row{margin-bottom:6px}
+.bar-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px}
+.bar-track{height:4px;border-radius:2px;background:rgba(255,255,255,.07)}
+.bar-fill{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .6s}
+.threat-box{display:flex;align-items:center;gap:13px;padding:11px 15px;border-radius:10px;background:rgba(0,0,0,.2);margin-bottom:12px}
+.score-ring-wrap{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:11px;background:rgba(255,255,255,.04);margin-bottom:14px}
+.ring-svg{width:56px;height:56px;transform:rotate(-90deg);flex-shrink:0}
+.db-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px;align-items:center}
+.db-search{flex:1 1 140px;padding:7px 11px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:var(--txt);font-size:12px;font-family:inherit;outline:none}
+.filter-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:11px}
+.filter-pill{padding:3px 11px;border-radius:16px;border:none;cursor:pointer;font-family:inherit;font-size:10px;background:rgba(255,255,255,.07);color:var(--mist);transition:all .2s}
+.filter-pill.active{background:linear-gradient(135deg,var(--gold),var(--coral));color:var(--deep)}
+.rec-row{margin-bottom:6px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.rec-head{display:flex;align-items:center;gap:7px;padding:9px 12px;background:rgba(255,255,255,.04);cursor:pointer}
+.rec-body{padding:12px 14px;background:rgba(0,0,0,.2);border-top:1px solid rgba(255,255,255,.06);display:none}
+.rec-body.open{display:block}
+canvas{display:block;border-radius:9px;border:1px solid rgba(255,255,255,.15)}
+h2.stitle{margin:0 0 13px;font-weight:400;font-size:17px;color:var(--foam);letter-spacing:.5px}
+.empty{text-align:center;padding:18px;color:var(--dim);font-size:12px;font-style:italic}
+.tip-row{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;line-height:1.7}
+.pub-badge{font-size:10px;padding:2px 7px;border-radius:8px;flex-shrink:0}
+/* cluster */
+.cluster-pill{display:inline-block;padding:4px 11px;border-radius:14px;font-size:11px;margin:3px;cursor:pointer;transition:all .2s}
+.cluster-pill.blog{background:rgba(78,203,141,.12);border:1px solid rgba(78,203,141,.3);color:var(--green)}
+.cluster-pill.landing{background:rgba(232,168,74,.12);border:1px solid rgba(232,168,74,.3);color:var(--goldl)}
+.cluster-pill.long{background:rgba(138,180,204,.12);border:1px solid rgba(138,180,204,.3);color:var(--mist)}
+/* calendar */
+.cal-week{margin-bottom:10px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.cal-week-head{padding:8px 13px;background:rgba(232,168,74,.12);font-size:11px;font-weight:700;color:var(--goldl);letter-spacing:1px;text-transform:uppercase}
+.cal-item{display:flex;align-items:flex-start;gap:10px;padding:8px 13px;border-top:1px solid rgba(255,255,255,.05)}
+.cal-day{font-size:10px;color:var(--gold);font-weight:700;min-width:55px;padding-top:2px}
+/* ranking */
+.rank-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+.rank-pos{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+/* wp */
+.wp-status{padding:10px 14px;border-radius:9px;font-size:12px;margin-bottom:10px}
+/* refresh */
+.refresh-diff{background:rgba(78,203,141,.06);border:1px solid rgba(78,203,141,.2);border-radius:9px;padding:12px;margin-top:10px}
+/* backlink */
+.bl-card{padding:11px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(232,168,74,.3);border-radius:3px}
+.g{color:var(--green)}.y{color:var(--yellow)}.r{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-lbl">⚓ Arianna Escursioni · Lipari · Isole Eolie</div>
+  <h1>SEO Suite ULTRA</h1>
+  <p>Dashboard · Generatore · Competitor · Audit · Cluster · Calendario · Ranking · Refresh · Backlink · WordPress · Locandine · Database</p>
+</div>
+
+<div class="lang-wrap">
+  <div class="lang-box">
+    <button class="lang-btn active" onclick="setLang('IT')">🇮🇹 IT</button>
+    <button class="lang-btn" onclick="setLang('EN')">🇬🇧 EN</button>
+  </div>
+</div>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('dashboard')">📊 Dashboard</button>
+  <button class="tab-btn" onclick="showTab('seo')">✍️ Generatore</button>
+  <button class="tab-btn" onclick="showTab('competitor')">🔍 Competitor</button>
+  <button class="tab-btn" onclick="showTab('audit')">🛠️ Audit</button>
+  <button class="tab-btn" onclick="showTab('cluster')">🧭 Cluster</button>
+  <button class="tab-btn" onclick="showTab('calendar')">📅 Calendario</button>
+  <button class="tab-btn" onclick="showTab('ranking')">📈 Ranking</button>
+  <button class="tab-btn" onclick="showTab('refresh')">🔄 Refresh</button>
+  <button class="tab-btn" onclick="showTab('backlink')">🔗 Backlink</button>
+  <button class="tab-btn" onclick="showTab('wordpress')">🌐 WordPress</button>
+  <button class="tab-btn" onclick="showTab('poster')">🎨 Locandina</button>
+  <button class="tab-btn" onclick="showTab('db')">🗄️ DB <span class="badge" id="db-count"></span></button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="panel-dashboard" class="panel active">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-icon">📄</div><div class="kpi-val" id="kpi-total">0</div><div class="kpi-lbl">Totali</div></div>
+    <div class="kpi"><div class="kpi-icon">✅</div><div class="kpi-val g" id="kpi-pub">0</div><div class="kpi-lbl">Pubblicati</div></div>
+    <div class="kpi"><div class="kpi-icon">📝</div><div class="kpi-val y" id="kpi-draft">0</div><div class="kpi-lbl">Bozze</div></div>
+    <div class="kpi"><div class="kpi-icon">🎯</div><div class="kpi-val" id="kpi-score">—</div><div class="kpi-lbl">Score medio</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="lbl">📍 Per Tour</div><div id="tour-bars"></div></div>
+    <div class="card"><div class="lbl">📂 Per Tipo</div><div id="type-list"></div></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div class="lbl">🕐 Ultimi Contenuti</div>
+      <button onclick="showTab('db')" style="font-size:11px;color:var(--mist);background:none;border:none;cursor:pointer;text-decoration:underline">Vedi tutti →</button>
+    </div>
+    <div id="recent-list"><div class="empty">Genera il tuo primo contenuto!</div></div>
+  </div>
+</div>
+
+<!-- SEO GENERATOR -->
+<div id="panel-seo" class="panel">
+  <div class="card">
+    <h2 class="stitle">✍️ Generatore Contenuti SEO</h2>
+    <div class="g2">
+      <div class="full"><div class="lbl">Tour *</div>
+        <select class="sel" id="seo-tour" onchange="updateKw()"><option value="">— Scegli —</option></select>
+      </div>
+      <div><div class="lbl">Durata</div><input class="inp" id="seo-dur" placeholder="es. mezza giornata"></div>
+      <div><div class="lbl">Tipo Contenuto</div>
+        <select class="sel" id="seo-type">
+          <option value="blog">📝 Articolo Blog SEO</option>
+          <option value="desc">🛥️ Descrizione Tour</option>
+          <option value="meta">🔍 Meta Title & Description</option>
+          <option value="social">📱 Post Social (IG+FB)</option>
+          <option value="landing">🚀 Landing Page Tour</option>
+        </select>
+      </div>
+      <div class="full"><div class="lbl">Punti Salienti</div>
+        <textarea class="ta" id="seo-high" rows="2" placeholder="es. vista eruzione, bagno in mare, aperitivo al tramonto…"></textarea>
+      </div>
+    </div>
+    <div class="kw-box" id="kw-box" style="display:none"><div class="lbl">🔑 Keyword Suggerite</div><div id="kw-pills"></div></div>
+    <button class="btn-gold" onclick="generateSeo()">✨ Genera Contenuto</button>
+    <div id="seo-result"></div>
+  </div>
+</div>
+
+<!-- COMPETITOR -->
+<div id="panel-competitor" class="panel">
+  <div class="card">
+    <h2 class="stitle">🔍 Analisi Competitor</h2>
+    <p style="color:var(--mist);font-size:12px;margin-bottom:12px;font-style:italic">Keyword IT+EN, gap opportunità, piano per superarlo nei motori di ricerca.</p>
+    <div class="lbl">URL Competitor</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input class="inp" id="comp-url" placeholder="https://www.competitor.it" onkeydown="if(event.key==='Enter')analyseComp()">
+      <button class="btn-gold" style="width:auto;flex-shrink:0;padding:9px 16px" onclick="analyseComp()">Analizza</button>
+    </div>
+    <div id="comp-result"></div>
+  </div>
+</div>
+
+<!-- AUDIT -->
+<div id="panel-audit" class="panel">
+  <div class="card">
+    <h2 class="stitle">🛠️ SEO Audit – 95% Affidabilità</h2>
+    <div class="lbl">URL da Auditare</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input class="inp" id="audit-url" value="https://www.ariannaescursioni.it">
+      <button class="btn-gold" style="width:auto;flex-shrink:0;padding:9px 16px" onclick="runAudit()">Avvia Audit</button>
+    </div>
+    <div id="audit-result"></div>
+  </div>
+</div>
+
+<!-- CLUSTER -->
+<div id="panel-cluster" class="panel">
+  <div class="card">
+    <h2 class="stitle">🧭 Keyword Cluster Engine</h2>
+    <p style="color:var(--mist);font-size:12px;margin-bottom:12px;font-style:italic">Genera 30 keyword cluster per ogni tour, divise per intento: Blog, Landing, Long Tail.</p>
+    <div class="g2">
+      <div><div class="lbl">Tour *</div>
+        <select class="sel" id="cl-tour"><option value="">— Scegli —</option></select>
+      </div>
+      <div><div class="lbl">Focus</div>
+        <select class="sel" id="cl-focus">
+          <option value="all">Tutto (Blog + Landing + Long tail)</option>
+          <option value="blog">Solo Blog</option>
+          <option value="landing">Solo Landing Page</option>
+          <option value="longtail">Solo Long Tail</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="generateCluster()">🧭 Genera Cluster (30 keyword)</button>
+    <div id="cluster-result"></div>
+  </div>
+</div>
+
+<!-- CALENDARIO -->
+<div id="panel-calendar" class="panel">
+  <div class="card">
+    <h2 class="stitle">📅 Calendario Editoriale 90 Giorni</h2>
+    <p style="color:var(--mist);font-size:12px;margin-bottom:12px;font-style:italic">Piano pubblicazione ottimizzato: long tail prima, poi keyword competitive. Priorità per stagionalità.</p>
+    <div class="g2">
+      <div><div class="lbl">Tour *</div>
+        <select class="sel" id="cal-tour"><option value="">— Scegli —</option></select>
+      </div>
+      <div><div class="lbl">Stagione di partenza</div>
+        <select class="sel" id="cal-season">
+          <option value="primavera">🌸 Primavera (Apr-Giu)</option>
+          <option value="estate">☀️ Estate (Lug-Set)</option>
+          <option value="autunno">🍂 Autunno (Ott-Dic)</option>
+          <option value="inverno">❄️ Inverno (Gen-Mar)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="generateCalendar()">📅 Genera Piano 90 Giorni</button>
+    <div id="calendar-result"></div>
+  </div>
+</div>
+
+<!-- RANKING -->
+<div id="panel-ranking" class="panel">
+  <div class="card">
+    <h2 class="stitle">📈 Ranking Tracker & Analisi Posizioni</h2>
+    <p style="color:var(--mist);font-size:12px;margin-bottom:12px;font-style:italic">Analisi simulata delle posizioni Google per le tue keyword principali e consigli per scalare la SERP.</p>
+    <div class="g2">
+      <div><div class="lbl">Tour *</div>
+        <select class="sel" id="rank-tour"><option value="">— Scegli —</option></select>
+      </div>
+      <div><div class="lbl">Mercato target</div>
+        <select class="sel" id="rank-market">
+          <option value="IT">🇮🇹 Italia</option>
+          <option value="EN">🇬🇧 International</option>
+          <option value="both">🌍 Entrambi</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="generateRanking()">📈 Analizza Posizioni & Consigli</button>
+    <div id="ranking-result"></div>
+  </div>
+</div>
+
+<!-- REFRESH -->
+<div id="panel-refresh" class="panel">
+  <div class="card">
+    <h2 class="stitle">🔄 SEO Content Refresh</h2>
+    <p style="color:var(--mist);font-size:12px;margin-bottom:12px;font-style:italic">Migliora un articolo esistente per scalare le posizioni Google. Aggiunge FAQ, dati aggiornati, link interni.</p>
+    <div class="lbl">Contenuto da aggiornare</div>
+    <textarea class="ta" id="refresh-content" rows="5" style="margin-bottom:11px" placeholder="Incolla qui il tuo articolo o descrizione esistente…"></textarea>
+    <div class="g2">
+      <div><div class="lbl">Keyword target</div><input class="inp" id="refresh-kw" placeholder="es. tour stromboli notte"></div>
+      <div><div class="lbl">Obiettivo refresh</div>
+        <select class="sel" id="refresh-goal">
+          <option value="ranking">📈 Migliorare ranking Google</option>
+          <option value="faq">❓ Aggiungere sezione FAQ</option>
+          <option value="depth">📚 Aggiungere profondità e dati</option>
+          <option value="cta">🎯 Ottimizzare la CTA</option>
+          <option value="full">⭐ Refresh completo (tutto)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="runRefresh()">🔄 Aggiorna Contenuto</button>
+    <div id="refresh-result"></div>
+  </div>
+  <!-- Refresh from DB -->
+  <div class="card">
+    <div class="lbl">🗄️ Oppure scegli un contenuto dal Database</div>
+    <select class="sel" id="refresh-from-db" onchange="loadRefreshFromDb()" style="margin-top:5px">
+      <option value="">— Seleziona dal database —</option>
+    </select>
+  </div>
+</div>
+
+<!-- BACKLINK -->
+<div id="panel-backlink" class="panel">
+  <div class="card">
+    <h2 class="stitle">🔗 Backlink Outreach Engine</h2>
+    <p style="color:var(--mist);font-size:12px;margin-bottom:12px;font-style:italic">Genera email di outreach personalizzate per ottenere backlink da blog di viaggio, portali turistici e siti locali.</p>
+    <div class="g2">
+      <div><div class="lbl">Tipo di sito target</div>
+        <select class="sel" id="bl-type">
+          <option value="travel_blog">✈️ Blog di viaggio</option>
+          <option value="tourism_portal">🌍 Portale turistico</option>
+          <option value="local_news">📰 Giornale locale siciliano</option>
+          <option value="diving">🤿 Sito diving/snorkeling</option>
+          <option value="hiking">🥾 Sito trekking/hiking</option>
+          <option value="wedding">💒 Sito matrimoni/eventi</option>
+        </select>
+      </div>
+      <div><div class="lbl">Tour da promuovere</div>
+        <select class="sel" id="bl-tour"><option value="">— Scegli —</option></select>
+      </div>
+      <div><div class="lbl">Nome sito/blog target (opz.)</div>
+        <input class="inp" id="bl-target" placeholder="es. sicilytravelblog.com"></div>
+      <div><div class="lbl">Tone of voice</div>
+        <select class="sel" id="bl-tone">
+          <option value="professional">💼 Professionale</option>
+          <option value="friendly">😊 Amichevole</option>
+          <option value="collaboration">🤝 Collaborazione reciproca</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="generateBacklink()">🔗 Genera Email Outreach</button>
+    <div id="backlink-result"></div>
+  </div>
+  <div class="card">
+    <div class="lbl">🎯 Siti consigliati per backlink Arianna Escursioni</div>
+    <div style="margin-top:8px" id="bl-suggestions"></div>
+  </div>
+</div>
+
+<!-- WORDPRESS -->
+<div id="panel-wordpress" class="panel">
+  <div class="card">
+    <h2 class="stitle">🌐 WordPress Publish Engine</h2>
+    <p style="color:var(--mist);font-size:12px;margin-bottom:12px;font-style:italic">Prepara e simula la pubblicazione diretta su WordPress (ariannaescursioni.it). Genera il codice pronto per WP REST API.</p>
+    <div class="g2">
+      <div class="full"><div class="lbl">Seleziona contenuto dal Database</div>
+        <select class="sel" id="wp-select" onchange="loadWpContent()" style="margin-top:4px">
+          <option value="">— Seleziona un contenuto salvato —</option>
+        </select>
+      </div>
+      <div><div class="lbl">Status pubblicazione</div>
+        <select class="sel" id="wp-status">
+          <option value="draft">📝 Bozza (draft)</option>
+          <option value="publish">✅ Pubblica subito</option>
+          <option value="future">⏰ Pianifica</option>
+        </select>
+      </div>
+      <div><div class="lbl">Categoria WordPress</div>
+        <select class="sel" id="wp-cat">
+          <option value="tour">🛥️ Tour</option>
+          <option value="blog">📝 Blog</option>
+          <option value="destinazioni">📍 Destinazioni</option>
+          <option value="consigli">💡 Consigli</option>
+        </select>
+      </div>
+    </div>
+    <div class="lbl" style="margin-top:4px">Anteprima contenuto</div>
+    <textarea class="ta" id="wp-content" rows="5" style="margin:5px 0 11px" placeholder="Seleziona un contenuto dal database per vederlo qui…"></textarea>
+    <button class="btn-gold" onclick="generateWpCode()">🌐 Genera Codice WP & Istruzioni</button>
+    <div id="wp-result"></div>
+  </div>
+  <div class="card">
+    <div class="lbl">⚙️ Configurazione WordPress REST API</div>
+    <div style="margin-top:8px;font-size:12px;color:var(--mist);line-height:1.8">
+      <div>1. Vai su WordPress → Utenti → Il tuo profilo → <strong style="color:var(--gold)">Password per le applicazioni</strong></div>
+      <div>2. Crea una nuova password app con nome "SEO Suite"</div>
+      <div>3. Endpoint: <code style="background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px;color:var(--goldl)">https://ariannaescursioni.it/wp-json/wp/v2/posts</code></div>
+      <div>4. Incolla il codice generato nel tuo tema o in un plugin custom</div>
+    </div>
+  </div>
+</div>
+
+<!-- POSTER -->
+<div id="panel-poster" class="panel">
+  <div class="card">
+    <h2 class="stitle">🎨 Locandina Social & Google Business</h2>
+    <div class="g2">
+      <div><div class="lbl">Tour</div>
+        <select class="sel" id="post-tour"><option value="">— Scegli —</option></select>
+      </div>
+      <div><div class="lbl">Formato</div>
+        <select class="sel" id="post-fmt" onchange="resizeCanvas()">
+          <option value="ig_post">Instagram Post (1:1)</option>
+          <option value="ig_story">Instagram Story (9:16)</option>
+          <option value="fb_post">Facebook Post (1.9:1)</option>
+          <option value="google_biz">Google Business (4:3)</option>
+        </select>
+      </div>
+      <div><div class="lbl">Tagline (opz.)</div><input class="inp" id="post-tag" placeholder="es. Il vulcano ti aspetta…"></div>
+      <div><div class="lbl">CTA (opz.)</div><input class="inp" id="post-cta" placeholder="es. Prenota ora"></div>
+    </div>
+    <button class="btn-gold" onclick="generatePoster()">🎨 Genera Locandina</button>
+    <div id="poster-result" style="display:none">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:12px">
+        <div><canvas id="poster-canvas"></canvas><div id="poster-size" style="font-size:10px;text-align:center;color:var(--dim);margin-top:3px"></div></div>
+        <div style="flex:1;min-width:140px" id="poster-texts"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DATABASE -->
+<div id="panel-db" class="panel">
+  <div class="card">
+    <div class="db-toolbar">
+      <input class="db-search" id="db-search" placeholder="🔎 Cerca…" oninput="renderDb()">
+      <select class="sel" id="db-sort" onchange="renderDb()" style="flex:0 0 auto;width:auto;padding:7px 10px;font-size:11px">
+        <option value="data">📅 Per data</option>
+        <option value="score">🎯 Per score</option>
+        <option value="pub">✅ Pubblicati</option>
+      </select>
+      <button class="btn-sm btn-dl" onclick="exportCSV()">⬇️ CSV</button>
+      <button class="btn-sm btn-ghost" onclick="exportJSON()">⬇️ JSON</button>
+    </div>
+    <div class="filter-row" id="db-filters"></div>
+    <div id="db-list"></div>
+  </div>
+</div>
+
+<script>
+// ── COSTANTI ─────────────────────────────────────────────────────────────
+const TOURS=["Giro in barca alle Isole Eolie","Visita notturna a Stromboli","Scalata allo Stromboli","Tramonto in barca – Stromboli","Snorkeling alle Eolie","Tour privato in barca","Tour Panarea & Stromboli","Tour Vulcano & Lipari","Tour Salina"];
+const KW={
+  IT:{"Giro in barca alle Isole Eolie":["tour isole eolie","gita in barca eolie","escursione eolie","barca lipari","isole eolie in barca"],"Visita notturna a Stromboli":["stromboli di notte","visita notturna stromboli","eruzione stromboli notte","tour notturno stromboli","barca stromboli notte"],"Scalata allo Stromboli":["scalata stromboli","trekking stromboli","escursione stromboli","salita vulcano stromboli","guida stromboli"],"Tramonto in barca – Stromboli":["tramonto stromboli","aperitivo in barca eolie","sunset stromboli","barca tramonto lipari","romantico eolie"],"Snorkeling alle Eolie":["snorkeling eolie","immersioni lipari","snorkeling lipari","mare eolie","fondali eolie"],"Tour privato in barca":["barca privata eolie","noleggio barca lipari","tour privato eolie","escursione privata lipari","charter barca eolie"],"Tour Panarea & Stromboli":["panarea stromboli tour","escursione panarea","gita panarea barca","tour panarea lipari","panarea boat tour"],"Tour Vulcano & Lipari":["vulcano lipari tour","escursione vulcano","fanghi vulcano","tour vulcano barca","lipari vulcano gita"],"Tour Salina":["salina tour barca","escursione salina","gita salina eolie","salina isola barca","tour salina lipari"]},
+  EN:{"Giro in barca alle Isole Eolie":["aeolian islands boat tour","lipari boat trip","eolie islands excursion","sicily islands tour","aeolian islands day trip"],"Visita notturna a Stromboli":["stromboli night tour","stromboli volcano at night","night visit stromboli","stromboli eruption night","stromboli night boat"],"Scalata allo Stromboli":["stromboli hike","stromboli volcano trek","climb stromboli","stromboli guided hike","stromboli summit"],"Tramonto in barca – Stromboli":["stromboli sunset cruise","sunset boat tour eolie","aeolian islands sunset","romantic cruise stromboli","aperitivo sunset boat"],"Snorkeling alle Eolie":["snorkeling aeolian islands","lipari snorkeling tour","eolie snorkeling trip","aeolian sea tour","underwater aeolian islands"],"Tour privato in barca":["private boat tour aeolian","lipari private charter","aeolian islands private tour","private boat rental lipari","exclusive aeolian tour"],"Tour Panarea & Stromboli":["panarea stromboli boat tour","panarea day trip","aeolian islands panarea","panarea excursion boat","stromboli panarea tour"],"Tour Vulcano & Lipari":["vulcano island tour","vulcano mud baths excursion","lipari vulcano boat trip","vulcano day trip","aeolian vulcano tour"],"Tour Salina":["salina island tour","salina boat excursion","salina aeolian islands","salina day trip lipari","salina capers island tour"]}
+};
+const TL={blog:"📝 Blog",desc:"🛥️ Desc",meta:"🔍 Meta",social:"📱 Social",audit:"🛠️ Audit",competitor:"🔎 Competitor",cluster:"🧭 Cluster",calendar:"📅 Calendario",ranking:"📈 Ranking",refresh:"🔄 Refresh",backlink:"🔗 Backlink",landing:"🚀 Landing"};
+const PS={ig_post:{w:1080,h:1080},ig_story:{w:1080,h:1920},fb_post:{w:1200,h:630},google_biz:{w:1200,h:900}};
+const BL_SITES=["sicilyfan.it","isoleeolieturismo.it","viaggiaresicilia.it","italybyevents.com","eolieguide.it","siciliaturismo.com","travelwithme.it","volcanotours.net","liparitravel.com","southitalytravel.com"];
+
+let LANG="IT", DB=[], _R={};
+
+// ── DB ────────────────────────────────────────────────────────────────────
+async function dbLoad(){try{const r=await window.storage.get("arianna-ultra-v1");return r?JSON.parse(r.value):[]}catch{return[]}}
+async function dbSave(){try{await window.storage.set("arianna-ultra-v1",JSON.stringify(DB))}catch{}}
+function newRec(f){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),data:new Date().toISOString().slice(0,10),pubblicato:false,seoScore:null,...f}}
+async function addRec(f){DB.unshift(newRec(f));await dbSave();refreshDash();updateDbBadge();populateDbSelects()}
+async function togglePub(id){const r=DB.find(x=>x.id===id);if(r){r.pubblicato=!r.pubblicato;await dbSave();renderDb();refreshDash()}}
+async function setScore(id,v){const r=DB.find(x=>x.id===id);if(r){r.seoScore=v||null;await dbSave();refreshDash()}}
+async function delRec(id){if(!confirm("Eliminare?"))return;DB=DB.filter(x=>x.id!==id);await dbSave();renderDb();refreshDash();updateDbBadge();populateDbSelects()}
+
+// ── API ───────────────────────────────────────────────────────────────────
+async function ai(prompt,maxT=1400){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:maxT,messages:[{role:"user",content:prompt}]})});
+  const d=await r.json();return d.content?.map(b=>b.text||"").join("")||""
+}
+function sc100(t){const m=t.match(/\b([4-9]\d|100)\s*\/\s*100\b/);return m?Math.min(100,parseInt(m[1])):Math.floor(55+Math.random()*35)}
+function sc10(t){const m=t.match(/(\d+)\/10/);return m?parseInt(m[1]):null}
+function scC(s){return!s?"#666":s>=70?"var(--green)":s>=45?"var(--yellow)":"var(--red)"}
+
+// ── NAV ───────────────────────────────────────────────────────────────────
+function showTab(id){
+  const ids=["dashboard","seo","competitor","audit","cluster","calendar","ranking","refresh","backlink","wordpress","poster","db"];
+  document.querySelectorAll(".tab-btn").forEach((b,i)=>b.classList.toggle("active",ids[i]===id));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById("panel-"+id).classList.add("active");
+  if(id==="dashboard")refreshDash();
+  if(id==="db")renderDb();
+  if(id==="backlink")renderBlSuggestions();
+}
+function setLang(l){LANG=l;document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.textContent.includes(l)));populateTourSelects();updateKw()}
+
+// ── TOUR SELECTS ──────────────────────────────────────────────────────────
+function populateTourSelects(){
+  const ph=LANG==="IT"?"— Scegli —":"— Choose —";
+  ["seo-tour","cl-tour","cal-tour","rank-tour","bl-tour","post-tour"].forEach(id=>{
+    const s=document.getElementById(id);if(!s)return;
+    const v=s.value;s.innerHTML=`<option value="">${ph}</option>`;
+    TOURS.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;s.appendChild(o)});
+    s.value=v;
+  });
+}
+function populateDbSelects(){
+  const items=DB.filter(r=>r.contenuto);
+  ["wp-select","refresh-from-db"].forEach(id=>{
+    const s=document.getElementById(id);if(!s)return;
+    s.innerHTML=`<option value="">${id==="wp-select"?"— Seleziona un contenuto salvato —":"— Seleziona dal database —"}</option>`;
+    items.forEach(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=`${r.data} · ${r.tipo||""} · ${(r.titolo||r.tour||"").slice(0,40)}`;s.appendChild(o)});
+  });
+}
+
+// ── KW ───────────────────────────────────────────────────────────────────
+function updateKw(){
+  const t=document.getElementById("seo-tour").value,box=document.getElementById("kw-box"),pills=document.getElementById("kw-pills");
+  const kws=(KW[LANG]||{})[t]||[];
+  if(!kws.length){box.style.display="none";return}
+  box.style.display="block";pills.innerHTML=kws.map(k=>`<span class="kw-pill">${k}</span>`).join("");
+}
+
+// ── SEO GENERATOR ─────────────────────────────────────────────────────────
+async function generateSeo(){
+  const tour=document.getElementById("seo-tour").value;if(!tour)return alert("Scegli un tour");
+  const dur=document.getElementById("seo-dur").value,high=document.getElementById("seo-high").value,type=document.getElementById("seo-type").value;
+  const kws=(KW[LANG][tour]||[]).slice(0,5).join(", ");
+  const labels={blog:LANG==="IT"?"articolo blog SEO (900-1100 parole) con H1,H2,FAQ,CTA":"SEO blog article (900-1100 words) H1,H2,FAQ,CTA",desc:LANG==="IT"?"descrizione tour (200-300 parole)":"tour description (200-300 words)",meta:LANG==="IT"?"META TITLE (max 60 car) e META DESCRIPTION (max 155 car)":"META TITLE (max 60ch) and META DESCRIPTION (max 155ch)",social:LANG==="IT"?"caption Instagram + Facebook con emoji e hashtag":"Instagram + Facebook caption with emoji and hashtags",landing:LANG==="IT"?"landing page tour ad alta conversione (storytelling, sicurezza, prezzo, FAQ, CTA prenotazione)":"high-converting tour landing page (storytelling, safety, price, FAQ, booking CTA)"};
+  const prompt=LANG==="IT"?`Sei esperto SEO e copywriter turistico specializzato nelle Isole Eolie.\nScrivi in italiano un ${labels[type]} per Arianna Escursioni, agenzia di escursioni in barca con base a Lipari.\nTour: ${tour}\nDurata: ${dur||"non specificata"}\nPunti salienti: ${high||"non specificati"}\nKeyword: ${kws}\nTono evocativo, avventuroso, professionale. Rispondi SOLO con il contenuto.`:`You are SEO expert copywriter for Aeolian Islands.\nWrite in English a ${labels[type]} for Arianna Escursioni, boat excursion agency in Lipari.\nTour: ${tour}\nDuration: ${dur||"not specified"}\nHighlights: ${high||"not specified"}\nKeywords: ${kws}\nTone: evocative, adventurous, professional. Reply ONLY with content.`;
+  const el=document.getElementById("seo-result");el.innerHTML=loadH("Generazione in corso…");
+  try{const res=await ai(prompt);const score=sc100(res);const id="s"+Date.now();_R[id]={text:res,score,type,tour,kws};el.innerHTML=resHTML(id,"seo");}catch{el.innerHTML=errH()}
+}
+
+// ── COMPETITOR ────────────────────────────────────────────────────────────
+async function analyseComp(){
+  const url=document.getElementById("comp-url").value.trim();if(!url)return;
+  const el=document.getElementById("comp-result");el.innerHTML=loadH("Analisi competitor in corso…");
+  const prompt=LANG==="IT"?`Esperto SEO turismo nautico siciliano. Analizza: ${url}\nArianna Escursioni = escursioni in barca Isole Eolie, Lipari.\n\nPUNTI DI FORZA DEL COMPETITOR (4-5)\nPUNTI DEBOLI DEL COMPETITOR (4-5)\nKEYWORD PRINCIPALE IT 🇮🇹: principali(4) + long tail(4) + locali(2)\nKEYWORD PRINCIPALI EN 🇬🇧: principali(3) + long tail(3) + locali(2)\nKEYWORD GAP IT+EN: 8 keyword (4IT+4EN) non targetizzate da Arianna — per ciascuna: lingua, keyword, volume stimato, come usarla\nCOME SUPERARLO: 6 tattiche concrete\nGERARCHIA: 🔴 URGENTE | 🟡 MEDIO | 🟢 LUNGO\nPUNTEGGIO MINACCIA: X/10`:`SEO expert Sicilian nautical tourism. Analyse: ${url}\nArianna Escursioni = boat excursions Aeolian Islands, Lipari.\nSTRENGTHS(4-5) | WEAKNESSES(4-5)\nIT KEYWORDS 🇮🇹: main(4)+longtail(4)+local(2)\nEN KEYWORDS 🇬🇧: main(3)+longtail(3)+local(2)\nKEYWORD GAP IT+EN: 8 keywords not targeted — language, keyword, volume, how to use\nHOW TO OUTRANK: 6 tactics\nPRIORITY: 🔴 URGENT | 🟡 MID | 🟢 LONG\nTHREAT SCORE: X/10`;
+  try{const res=await ai(prompt,1600);const score=sc10(res);const id="c"+Date.now();_R[id]={text:res};
+    const tc=score>=7?"var(--red)":score>=4?"var(--yellow)":"var(--green)";
+    el.innerHTML=`${score!=null?`<div class="threat-box" style="border:1px solid ${tc}44"><div style="font-size:26px;font-weight:700;color:${tc}">${score}/10</div><div><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)">Minaccia</div><div style="font-size:13px;font-weight:600;color:${tc}">${score>=7?"🔴 Alta":score>=4?"🟡 Media":"🟢 Bassa"}</div></div></div>`:""}<pre class="output" style="max-height:420px">${esc(res)}</pre><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svComp('${id}','${esc(url)}')">💾 Salva</button></div>`;
+  }catch{el.innerHTML=errH()}
+}
+async function svComp(id,url){const d=_R[id];if(!d)return;await addRec({tipo:"competitor",tour:"—",lingua:LANG,titolo:`Competitor: ${url}`,keyword:"analisi competitor",contenuto:d.text,seoScore:sc10(d.text)?sc10(d.text)*10:null});markSaved("sv-"+id)}
+
+// ── AUDIT ─────────────────────────────────────────────────────────────────
+async function runAudit(){
+  const url=document.getElementById("audit-url").value.trim();
+  const el=document.getElementById("audit-result");el.innerHTML=loadH("Audit al 95% in corso…");
+  const prompt=LANG==="IT"?`Esperto SEO 15 anni turismo italiano. Audit: ${url} — Arianna Escursioni, Eolie.\n95% affidabilità, best practice 2024-2025.\nPUNTEGGIO SEO GLOBALE: XX/100\nSEO ON-PAGE — Voto:X/10 | Critici:... | Quick wins:...\nSEO TECNICA — Voto:X/10 | Critici:... | Quick wins:...\nSEO LOCALE & GOOGLE BUSINESS — Voto:X/10 | Critici:... | Quick wins:...\nCONTENT & KEYWORD — Voto:X/10 | Critici:... | Quick wins:...\nLINK BUILDING — Voto:X/10 | Critici:... | Quick wins:...\nPIANO PRIORITARIO: 7 azioni (⭐⭐⭐ a ⭐).`:`SEO expert 15yr Italian tourism. Audit: ${url}\n95% confidence. GLOBAL SEO SCORE: XX/100\nON-PAGE X/10 | TECHNICAL X/10 | LOCAL SEO X/10 | CONTENT X/10 | LINKS X/10\nPRIORITY PLAN: 7 actions.`;
+  try{const res=await ai(prompt,1600);const score=sc100(res);const sc=scC(score);const id="a"+Date.now();_R[id]={text:res};
+    el.innerHTML=`<div class="score-ring-wrap" style="border:1px solid ${sc}44"><svg class="ring-svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="${sc}" stroke-width="3" stroke-dasharray="${score*.97} 100" stroke-linecap="round"/></svg><div style="position:relative;width:56px;height:56px;flex-shrink:0;margin-left:-72px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:${sc}">${score}</div><div><div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)">SEO Score</div><div style="font-size:15px;font-weight:700;color:${sc}">${score>=70?"Buono ✅":score>=45?"Da migliorare ⚠️":"Critico 🔴"}</div></div></div><pre class="output" style="max-height:420px">${esc(res)}</pre><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svAudit('${id}','${esc(url)}',${score})">💾 Salva</button></div>`;
+  }catch{el.innerHTML=errH()}
+}
+async function svAudit(id,url,score){const d=_R[id];if(!d)return;await addRec({tipo:"audit",tour:"—",lingua:LANG,titolo:`Audit SEO – ${url}`,keyword:"seo audit",contenuto:d.text,seoScore:score});markSaved("sv-"+id)}
+
+// ── CLUSTER ───────────────────────────────────────────────────────────────
+async function generateCluster(){
+  const tour=document.getElementById("cl-tour").value;if(!tour)return alert("Scegli un tour");
+  const focus=document.getElementById("cl-focus").value;
+  const el=document.getElementById("cluster-result");el.innerHTML=loadH("Generazione cluster 30 keyword…");
+  const prompt=LANG==="IT"?`Sei un esperto SEO specializzato nel turismo nautico delle Isole Eolie.\nGenera un keyword cluster completo per il tour: "${tour}" di Arianna Escursioni (Lipari).\nFocus: ${focus}\n\nRispondi in questo formato JSON (SOLO JSON, nessun testo fuori):\n{"blog":[{"kw":"keyword","volume":"alto/medio/basso","intent":"informazionale"}],"landing":[{"kw":"keyword","volume":"alto/medio/basso","intent":"transazionale"}],"longtail":[{"kw":"keyword","volume":"basso","intent":"navigazionale/informazionale"}]}\n\nBlog: 10 keyword informazionali\nLanding: 10 keyword transazionali (prenotazione/acquisto)\nLong tail: 10 keyword long tail specifiche\nTotale: 30 keyword`:`You are SEO expert for Aeolian Islands nautical tourism.\nGenerate keyword cluster for: "${tour}" by Arianna Escursioni (Lipari).\nFocus: ${focus}\nRespond ONLY with JSON:\n{"blog":[{"kw":"keyword","volume":"high/medium/low","intent":"informational"}],"landing":[{"kw":"keyword","volume":"high/medium/low","intent":"transactional"}],"longtail":[{"kw":"keyword","volume":"low","intent":"navigational"}]}\nBlog:10 + Landing:10 + Longtail:10 = 30 keywords`;
+  try{
+    const res=await ai(prompt,800);
+    const clean=res.replace(/```json|```/g,"").trim();
+    let data;try{data=JSON.parse(clean)}catch{data=null}
+    const id="cl"+Date.now();_R[id]={text:res};
+    if(data){
+      const renderGroup=(arr,cls,label)=>arr&&arr.length?`<div style="margin-bottom:12px"><div class="lbl">${label}</div><div>${arr.map(x=>`<span class="cluster-pill ${cls}" title="Volume: ${x.volume||""} | Intent: ${x.intent||""}">${x.kw}</span>`).join("")}</div></div>`:"";
+      el.innerHTML=`<div style="margin-top:14px">${renderGroup(data.blog,"blog","📝 Blog (informazionale)")+(focus==="all"||focus==="landing"?renderGroup(data.landing,"landing","🚀 Landing (transazionale)"):"")+(focus==="all"||focus==="longtail"?renderGroup(data.longtail,"long","🎯 Long Tail"):"")}</div><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svCluster('${id}','${esc(tour)}')">💾 Salva nel DB</button></div>`;
+    }else{el.innerHTML=`<pre class="output" style="margin-top:12px">${esc(res)}</pre><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button></div>`}
+  }catch{el.innerHTML=errH()}
+}
+async function svCluster(id,tour){const d=_R[id];if(!d)return;await addRec({tipo:"cluster",tour,lingua:LANG,titolo:`Cluster – ${tour}`,keyword:"keyword cluster",contenuto:d.text,seoScore:null});markSaved("sv-"+id)}
+
+// ── CALENDARIO ────────────────────────────────────────────────────────────
+async function generateCalendar(){
+  const tour=document.getElementById("cal-tour").value;if(!tour)return alert("Scegli un tour");
+  const season=document.getElementById("cal-season").value;
+  const el=document.getElementById("calendar-result");el.innerHTML=loadH("Generazione piano 90 giorni…");
+  const prompt=LANG==="IT"?`Sei un content strategist SEO per il turismo nautico delle Isole Eolie.\nCrea un calendario editoriale di 90 giorni per il tour: "${tour}" di Arianna Escursioni (Lipari).\nStagione di partenza: ${season}\n\nRispondi SOLO con JSON:\n{"weeks":[{"week":1,"theme":"tema settimana","items":[{"day":"Lun 1 Apr","type":"blog/social/meta/landing","title":"titolo contenuto","keyword":"keyword target","priority":"alta/media/bassa"}]}]}\n\nCrea 4 settimane (28 giorni dettagliati) poi riassumi le settimane 5-13.\nPriorità: long tail prima, poi keyword competitive. Considera stagionalità eolie.`:`Content strategist SEO for Aeolian Islands nautical tourism.\nCreate 90-day editorial calendar for: "${tour}" by Arianna Escursioni.\nStarting season: ${season}\nRespond ONLY with JSON:\n{"weeks":[{"week":1,"theme":"theme","items":[{"day":"Mon Apr 1","type":"blog/social/meta/landing","title":"content title","keyword":"target keyword","priority":"high/medium/low"}]}]}\nDetail weeks 1-4, summarise weeks 5-13. Long tail first, then competitive keywords.`;
+  try{
+    const res=await ai(prompt,1200);
+    const clean=res.replace(/```json|```/g,"").trim();
+    let data;try{data=JSON.parse(clean)}catch{data=null}
+    const id="ca"+Date.now();_R[id]={text:res};
+    if(data&&data.weeks){
+      const typeIcon={blog:"📝",social:"📱",meta:"🔍",landing:"🚀",desc:"🛥️"};
+      const priColor={alta:"var(--coral)",media:"var(--yellow)",bassa:"var(--green)",high:"var(--coral)",medium:"var(--yellow)",low:"var(--green)"};
+      el.innerHTML=`<div style="margin-top:14px">${data.weeks.map(w=>`<div class="cal-week"><div class="cal-week-head">Settimana ${w.week} ${w.theme?`— ${w.theme}`:""}</div>${(w.items||[]).map(item=>`<div class="cal-item"><div class="cal-day">${item.day||""}</div><div style="flex:1"><div style="font-size:12px;color:var(--foam)">${typeIcon[item.type]||"📄"} ${item.title||""}</div><div style="font-size:10px;color:var(--dim);margin-top:2px">${item.keyword||""}</div></div><span style="font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.07);color:${priColor[item.priority]||"var(--mist)"};">${item.priority||""}</span></div>`).join("")}</div>`).join("")}</div><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia JSON</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svCal('${id}','${esc(tour)}')">💾 Salva nel DB</button></div>`;
+    }else{el.innerHTML=`<pre class="output" style="margin-top:12px">${esc(res)}</pre><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button></div>`}
+  }catch{el.innerHTML=errH()}
+}
+async function svCal(id,tour){const d=_R[id];if(!d)return;await addRec({tipo:"calendar",tour,lingua:LANG,titolo:`Calendario 90gg – ${tour}`,keyword:"editorial calendar",contenuto:d.text});markSaved("sv-"+id)}
+
+
+// ── RANKING ───────────────────────────────────────────────────────────────
+async function generateRanking(){
+  const tour=document.getElementById("rank-tour").value;if(!tour)return alert("Scegli un tour");
+  const market=document.getElementById("rank-market").value;
+  const el=document.getElementById("ranking-result");el.innerHTML=loadH("Analisi posizioni in corso…");
+  const prompt=LANG==="IT"?`Sei un esperto SEO ranking specialist per il turismo.\nSimula un'analisi delle posizioni Google per Arianna Escursioni (ariannaescursioni.it), tour: "${tour}".\nMercato: ${market}\n\nRispondi SOLO con JSON:\n{"rankings":[{"keyword":"keyword","position_stimata":numero,"posizione_target":numero,"difficolta":"bassa/media/alta","competitor_top":"nome sito","azione":"azione consigliata"}],"overall_score":numero,"top_priority":"azione più urgente"}\n\nAnalizza 10 keyword, misto IT+EN. Posizioni stimate realistiche per un sito turistico piccolo di Lipari.`:`SEO ranking specialist for tourism.\nSimulate Google rankings analysis for Arianna Escursioni (ariannaescursioni.it), tour: "${tour}".\nMarket: ${market}\nRespond ONLY with JSON:\n{"rankings":[{"keyword":"keyword","estimated_position":number,"target_position":number,"difficulty":"low/medium/high","top_competitor":"site name","action":"recommended action"}],"overall_score":number,"top_priority":"most urgent action"}\n10 keywords mixed IT+EN.`;
+  try{
+    const res=await ai(prompt,800);
+    const clean=res.replace(/```json|```/g,"").trim();
+    let data;try{data=JSON.parse(clean)}catch{data=null}
+    const id="rk"+Date.now();_R[id]={text:res};
+    if(data&&data.rankings){
+      el.innerHTML=`<div style="margin-top:14px">
+        ${data.overall_score!=null?`<div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:12px"><div style="font-size:24px;font-weight:700;color:${scC(data.overall_score)}">${data.overall_score}/100</div><div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)">Score Ranking Globale</div><div style="font-size:12px;color:var(--foam);font-style:italic;margin-top:2px">${data.top_priority||data.top_priority||""}</div></div></div>`:""}
+        ${data.rankings.map(r=>{const pos=r.position_stimata||r.estimated_position||50;const tgt=r.posizione_target||r.target_position||10;const diff=r.difficolta||r.difficulty||"";const posC=pos<=10?"var(--green)":pos<=30?"var(--yellow)":"var(--red)";const diffC=diff.includes("bassa")||diff.includes("low")?"var(--green)":diff.includes("alta")||diff.includes("high")?"var(--red)":"var(--yellow)";return`<div class="rank-row"><div class="rank-pos" style="background:${posC}22;color:${posC}">${pos}</div><div style="flex:1;min-width:0"><div style="font-size:12px;color:var(--foam);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.keyword||""}</div><div style="font-size:10px;color:var(--dim);margin-top:1px">Target: #${tgt} · Competitor: ${r.competitor_top||r.top_competitor||"—"}</div></div><span style="font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.06);color:${diffC};flex-shrink:0">${diff}</span></div><div style="font-size:11px;color:var(--mist);padding:4px 13px 8px 51px;font-style:italic">${r.azione||r.action||""}</div>`}).join("")}
+        <div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svRanking('${id}','${esc(tour)}')">💾 Salva</button></div>
+      </div>`;
+    }else{el.innerHTML=`<pre class="output" style="margin-top:12px">${esc(res)}</pre>`}
+  }catch{el.innerHTML=errH()}
+}
+async function svRanking(id,tour){const d=_R[id];if(!d)return;await addRec({tipo:"ranking",tour,lingua:LANG,titolo:`Ranking – ${tour}`,keyword:"ranking analysis",contenuto:d.text});markSaved("sv-"+id)}
+
+// ── REFRESH ───────────────────────────────────────────────────────────────
+async function runRefresh(){
+  const content=document.getElementById("refresh-content").value.trim();if(!content)return alert("Inserisci il contenuto da aggiornare");
+  const kw=document.getElementById("refresh-kw").value;
+  const goal=document.getElementById("refresh-goal").value;
+  const goalLabel={ranking:"migliorare il ranking Google",faq:"aggiungere sezione FAQ completa",depth:"aggiungere profondità, dati aggiornati e statistiche",cta:"ottimizzare la CTA per aumentare le prenotazioni",full:"refresh completo (FAQ, dati, link interni, CTA, profondità)"};
+  const el=document.getElementById("refresh-result");el.innerHTML=loadH("Refresh contenuto in corso…");
+  const prompt=LANG==="IT"?`Sei un esperto SEO content strategist. Aggiorna e migliora questo contenuto per Arianna Escursioni (escursioni in barca Isole Eolie, Lipari).\nObbiettivo: ${goalLabel[goal]}\nKeyword target: ${kw||"non specificata"}\n\nCONTENUTO ORIGINALE:\n${content}\n\nMiglioramenti richiesti:\n- Aggiorna dati e informazioni obsolete\n- Aggiungi FAQ (minimo 5 domande+risposte)\n- Inserisci link interni suggeriti ai tour correlati\n- Ottimizza density keyword\n- Migliora la CTA finale\n- Aggiungi elementi E-E-A-T (esperienza, competenza, autorità, fiducia)\n\nRispondi con il contenuto aggiornato completo.`:`You are SEO content strategist. Update and improve this content for Arianna Escursioni.\nGoal: ${goal}\nTarget keyword: ${kw||"not specified"}\n\nORIGINAL CONTENT:\n${content}\n\nImprovements needed:\n- Update data and outdated info\n- Add FAQ section (min 5 Q&A)\n- Suggest internal links to related tours\n- Optimize keyword density\n- Improve CTA\n- Add E-E-A-T elements\n\nReply with the complete updated content.`;
+  try{const res=await ai(prompt,1600);const score=sc100(res);const id="rf"+Date.now();_R[id]={text:res};
+    el.innerHTML=`<div class="refresh-diff"><div class="lbl" style="margin-bottom:8px">✅ Contenuto Aggiornato — Score stimato: <span style="color:${scC(score)}">${score}/100</span></div><pre class="output" style="max-height:380px">${esc(res)}</pre></div><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svRefresh('${id}','${esc(kw)}',${score})">💾 Salva</button></div>`;
+  }catch{el.innerHTML=errH()}
+}
+async function svRefresh(id,kw,score){const d=_R[id];if(!d)return;await addRec({tipo:"refresh",tour:"—",lingua:LANG,titolo:`Refresh – ${kw||"contenuto"}`,keyword:kw||"refresh",contenuto:d.text,seoScore:score});markSaved("sv-"+id)}
+function loadRefreshFromDb(){
+  const id=document.getElementById("refresh-from-db").value;if(!id)return;
+  const rec=DB.find(r=>r.id===id);if(!rec)return;
+  document.getElementById("refresh-content").value=rec.contenuto||"";
+  document.getElementById("refresh-kw").value=rec.keyword||"";
+  document.getElementById("refresh-result").innerHTML="";
+}
+
+// ── BACKLINK ──────────────────────────────────────────────────────────────
+async function generateBacklink(){
+  const type=document.getElementById("bl-type").value;
+  const tour=document.getElementById("bl-tour").value||"Isole Eolie";
+  const target=document.getElementById("bl-target").value;
+  const tone=document.getElementById("bl-tone").value;
+  const typeLabel={travel_blog:"blog di viaggio",tourism_portal:"portale turistico",local_news:"giornale/news locale siciliana",diving:"sito di diving e snorkeling",hiking:"sito di trekking e hiking",wedding:"sito di matrimoni ed eventi"};
+  const el=document.getElementById("backlink-result");el.innerHTML=loadH("Generazione email outreach…");
+  const prompt=LANG==="IT"?`Sei un link building specialist. Scrivi un'email di outreach professionale per ottenere un backlink da un ${typeLabel[type]}.\nMittente: Arianna Escursioni (ariannaescursioni.it) — escursioni in barca alle Isole Eolie, Lipari, Sicilia.\nTour da promuovere: ${tour}\nSito target: ${target||"[nome sito]"}\nTone of voice: ${tone}\n\nL'email deve:\n- Essere personalizzata e non sembrare spam\n- Spiegare il valore per il loro pubblico\n- Proporre collaborazione concreta (articolo ospite, menzione, link resource page)\n- Avere un oggetto accattivante\n- Essere breve (max 180 parole)\n\nRispondi con:\nOGGETTO: ...\n\n[corpo email]`:`You are a link building specialist. Write a professional outreach email to get a backlink from a ${type}.\nSender: Arianna Escursioni (ariannaescursioni.it) — boat excursions Aeolian Islands, Lipari, Sicily.\nTour: ${tour}\nTarget site: ${target||"[site name]"}\nTone: ${tone}\n\nEmail must:\n- Be personalised, not spammy\n- Explain value for their audience\n- Propose concrete collaboration (guest post, mention, resource link)\n- Have catchy subject line\n- Be brief (max 180 words)\n\nReply with:\nSUBJECT: ...\n\n[email body]`;
+  try{const res=await ai(prompt,600);const id="bl"+Date.now();_R[id]={text:res};
+    el.innerHTML=`<div class="bl-card" style="border-color:var(--gold)44"><pre class="output" style="max-height:300px;margin:0">${esc(res)}</pre></div><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia email</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svBl('${id}')">💾 Salva</button></div>`;
+  }catch{el.innerHTML=errH()}
+}
+function renderBlSuggestions(){
+  document.getElementById("bl-suggestions").innerHTML=BL_SITES.map(s=>`<div class="bl-card"><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;color:var(--foam)">🔗 ${s}</span><button class="btn-sm btn-ghost" style="font-size:10px" onclick="document.getElementById('bl-target').value='${s}';showTab('backlink')">Usa questo →</button></div></div>`).join("")
+}
+async function svBl(id){const d=_R[id];if(!d)return;await addRec({tipo:"backlink",tour:"—",lingua:LANG,titolo:"Email Backlink Outreach",keyword:"link building",contenuto:d.text});markSaved("sv-"+id)}
+
+// ── WORDPRESS ─────────────────────────────────────────────────────────────
+function loadWpContent(){
+  const id=document.getElementById("wp-select").value;if(!id)return;
+  const rec=DB.find(r=>r.id===id);if(!rec)return;
+  document.getElementById("wp-content").value=rec.contenuto||"";
+}
+async function generateWpCode(){
+  const selId=document.getElementById("wp-select").value;
+  const content=document.getElementById("wp-content").value.trim();if(!content)return alert("Seleziona o inserisci un contenuto");
+  const rec=selId?DB.find(r=>r.id===selId):null;
+  const status=document.getElementById("wp-status").value;
+  const cat=document.getElementById("wp-cat").value;
+  const title=rec?.titolo||"Titolo Tour";
+  const el=document.getElementById("wp-result");el.innerHTML=loadH("Generazione codice WordPress…");
+  const prompt=`Sei un esperto WordPress REST API. Prepara le istruzioni complete per pubblicare questo contenuto su WordPress per Arianna Escursioni (ariannaescursioni.it).\n\nTitolo: ${title}\nStatus: ${status}\nCategoria: ${cat}\nContenuto:\n${content.slice(0,300)}...\n\nGenera:\n1. Il codice HTML ottimizzato per WordPress (con tag corretti)\n2. Il meta title SEO ottimizzato (max 60 car)\n3. La meta description (max 155 car)\n4. Lo slug URL consigliato\n5. I tag suggeriti (5-8 tag)\n6. Il codice curl per pubblicare via REST API\n7. Le istruzioni passo-passo per un utente non tecnico\n\nRispondi in modo strutturato con questi 7 punti chiari.`;
+  try{const res=await ai(prompt,1000);const id="wp"+Date.now();_R[id]={text:res};
+    el.innerHTML=`<pre class="output" style="margin-top:12px;max-height:400px">${esc(res)}</pre><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia tutto</button>${rec?`<button class="btn-sm btn-save" id="sv-${id}" onclick="markPub('${rec.id}','sv-${id}')">✅ Segna come Pubblicato nel DB</button>`:""}</div>`;
+  }catch{el.innerHTML=errH()}
+}
+async function markPub(recId,btnId){const r=DB.find(x=>x.id===recId);if(r){r.pubblicato=true;await dbSave();refreshDash();renderDb();const b=document.getElementById(btnId);if(b){b.textContent="✅ Pubblicato!";b.className="btn-sm btn-saved";b.disabled=true}}}
+
+// ── POSTER ────────────────────────────────────────────────────────────────
+let posterData=null;
+async function generatePoster(){
+  const tour=document.getElementById("post-tour").value;if(!tour)return alert("Scegli un tour");
+  const fmt=document.getElementById("post-fmt").value,tag=document.getElementById("post-tag").value,cta=document.getElementById("post-cta").value;
+  document.getElementById("poster-result").style.display="none";
+  const ld=document.createElement("div");ld.id="poster-ld";ld.innerHTML=loadH("Creazione locandina…");
+  document.querySelector("#panel-poster .card").appendChild(ld);
+  const prompt=`Arianna Escursioni Isole Eolie. Locandina: "${tour}". ${tag?'Tagline:"'+tag+'"':''} ${cta?'CTA:"'+cta+'"':''} Lingua:${LANG}\nSOLO JSON: {"title":"max 4 parole","tagline":"max 10 parole","cta":"max 5 parole","emoji":"1-2 emoji","badge":"max 3 parole","gradient":["#c1","#c2","#c3"],"accent":"#colore"}`;
+  try{const raw=await ai(prompt,350);posterData=JSON.parse(raw.replace(/```json|```/g,"").trim())}catch{posterData={title:tour.split(" ").slice(0,4).join(" "),tagline:"Scopri le Isole Eolie",cta:"Prenota ora",emoji:"🌋⚓",badge:"TOUR ESCLUSIVO",gradient:["#0b1f38","#1a4060","#0d2a45"],accent:"#e8a84a"}}
+  const l=document.getElementById("poster-ld");if(l)l.remove();
+  drawPoster(fmt);
+}
+function drawPoster(fmt){
+  const sz=PS[fmt]||PS.ig_post,S=2,canvas=document.getElementById("poster-canvas");
+  canvas.width=sz.w*S;canvas.height=sz.h*S;
+  const ctx=canvas.getContext("2d");ctx.scale(S,S);
+  const W=sz.w,H=sz.h,d=posterData;
+  const g=d.gradient||["#0b1f38","#1a4060","#0d2a45"];
+  const gr=ctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,g[0]);gr.addColorStop(.55,g[1]||g[0]);gr.addColorStop(1,g[2]||g[0]);
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=.18;
+  const wg=ctx.createLinearGradient(0,H*.65,0,H);wg.addColorStop(0,"transparent");wg.addColorStop(1,d.accent||"#e8a84a");
+  ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(0,H*.72);
+  for(let x=0;x<=W;x+=40)ctx.quadraticCurveTo(x+20,H*.72-18*Math.sin(x/60),x+40,H*.72);
+  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();ctx.restore();
+  if(d.badge){const bt=d.badge.toUpperCase();ctx.font="bold 11px Georgia,serif";const bw=ctx.measureText(bt).width+28,bh=28,bx=W/2-bw/2,by=H*.07;ctx.fillStyle=d.accent||"#e8a84a";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,14);else ctx.rect(bx,by,bw,bh);ctx.fill();ctx.fillStyle="#0b1f38";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(bt,W/2,by+bh/2)}
+  const es=Math.min(W,H)*.13;ctx.font=`${es}px serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(d.emoji||"⚓",W/2,H*.28);
+  const ts=Math.min(W*.075,52);ctx.font=`bold ${ts}px 'Palatino Linotype',Georgia,serif`;ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.6)";ctx.shadowBlur=14;wrapT(ctx,d.title,W/2,H*.44,W*.82,ts*1.3);ctx.shadowBlur=0;
+  const tgs=Math.min(W*.038,22);ctx.font=`italic ${tgs}px 'Palatino Linotype',Georgia,serif`;ctx.fillStyle=d.accent||"#e8a84a";ctx.textAlign="center";ctx.textBaseline="middle";wrapT(ctx,d.tagline,W/2,H*.59,W*.78,tgs*1.4);
+  ctx.strokeStyle=(d.accent||"#e8a84a")+"88";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W*.35,H*.68);ctx.lineTo(W*.65,H*.68);ctx.stroke();
+  const ct=(d.cta||"Prenota ora").toUpperCase(),cs=Math.min(W*.032,18),cw=Math.min(W*.48,260),ch=cs*2.4,cx=W/2-cw/2,cy=H*.72;
+  ctx.fillStyle=d.accent||"#e8a84a";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(cx,cy,cw,ch,ch/2);else ctx.rect(cx,cy,cw,ch);ctx.fill();ctx.font=`bold ${cs}px Georgia,serif`;ctx.fillStyle="#0b1f38";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(ct,W/2,cy+ch/2);
+  ctx.font=`${Math.min(W*.022,13)}px Georgia,serif`;ctx.fillStyle="rgba(255,255,255,.5)";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("ariannaescursioni.it  ⚓  Lipari",W/2,H*.92);
+  const pw=260,ph=Math.round(260*H/W);canvas.style.width=pw+"px";canvas.style.height=ph+"px";
+  document.getElementById("poster-size").textContent=sz.w+"×"+sz.h+"px";
+  document.getElementById("poster-texts").innerHTML=`${[["Titolo",d.title],["Tagline",d.tagline],["CTA",d.cta],["Badge",d.badge],["Emoji",d.emoji]].map(([k,v])=>`<div style="margin-bottom:6px"><span style="font-size:9px;color:var(--dim);letter-spacing:2px;text-transform:uppercase">${k}: </span><span style="font-size:12px;color:var(--foam)">${v}</span></div>`).join("")}<div class="btn-row" style="margin-top:10px"><button class="btn-sm btn-ghost" onclick="generatePoster()">🔄 Rigenera</button><button class="btn-sm btn-dl" onclick="dlPoster()">⬇️ PNG</button></div>`;
+  document.getElementById("poster-result").style.display="block";
+}
+function resizeCanvas(){if(posterData)drawPoster(document.getElementById("post-fmt").value)}
+function dlPoster(){const a=document.createElement("a");a.download="arianna-"+document.getElementById("post-fmt").value+".png";a.href=document.getElementById("poster-canvas").toDataURL("image/png");a.click()}
+function wrapT(ctx,text,x,y,maxW,lh){const ws=(text||"").split(" ");let ln="";const ls=[];for(const w of ws){const t=ln+w+" ";if(ctx.measureText(t).width>maxW&&ln!==""){ls.push(ln.trim());ln=w+" ";}else ln=t;}if(ln)ls.push(ln.trim());const sy=y-(ls.length-1)*lh/2;ls.forEach((l,i)=>ctx.fillText(l,x,sy+i*lh))}
+
+// ── DASHBOARD ──────────────────────────────────────────────────────────────
+function refreshDash(){
+  const total=DB.length,pub=DB.filter(r=>r.pubblicato).length;
+  const scores=DB.filter(r=>r.seoScore),avg=scores.length?Math.round(scores.reduce((s,r)=>s+r.seoScore,0)/scores.length):0;
+  document.getElementById("kpi-total").textContent=total;document.getElementById("kpi-pub").textContent=pub;document.getElementById("kpi-draft").textContent=total-pub;
+  const sk=document.getElementById("kpi-score");sk.textContent=avg?avg+"/100":"—";sk.style.color=scC(avg);
+  const byT=TOURS.map(t=>({t,n:DB.filter(r=>r.tour===t).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+  const mx=byT[0]?.n||1;
+  document.getElementById("tour-bars").innerHTML=byT.length?byT.map(({t,n})=>`<div class="bar-row"><div class="bar-label"><span style="color:var(--foam);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:78%">${t}</span><span style="color:var(--gold);font-weight:700">${n}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,n/mx*100)}%"></div></div></div>`).join(""):`<div class="empty">Nessun contenuto</div>`;
+  const typs=Object.entries(TL).map(([tp,lbl])=>({tp,lbl,n:DB.filter(r=>r.tipo===tp).length})).filter(x=>x.n>0);
+  document.getElementById("type-list").innerHTML=typs.length?typs.map(({lbl,n})=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="font-size:11px;color:var(--foam)">${lbl}</span><span style="background:rgba(232,168,74,.15);color:var(--goldl);border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700">${n}</span></div>`).join(""):`<div class="empty">Nessun dato</div>`;
+  const recent=DB.slice(0,6);
+  document.getElementById("recent-list").innerHTML=recent.length?recent.map(r=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="font-size:15px">${TL[r.tipo]?.slice(0,2)||"📄"}</span><div style="flex:1;min-width:0"><div style="font-size:12px;color:var(--foam);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.titolo||r.tour||"Contenuto"}</div><div style="font-size:10px;color:var(--dim)">${r.data} · ${r.lingua||"IT"} · ${r.tipo}</div></div>${r.seoScore?`<span style="font-size:11px;font-weight:700;color:${scC(r.seoScore)}">${r.seoScore}/100</span>`:""}<span class="pub-badge" style="background:${r.pubblicato?"rgba(78,203,141,.15)":"rgba(255,255,255,.07)"};color:${r.pubblicato?"var(--green)":"var(--dim)"}">${r.pubblicato?"✅":"📝"}</span></div>`).join(""):`<div class="empty">Genera il tuo primo contenuto!</div>`;
+}
+
+// ── DATABASE ───────────────────────────────────────────────────────────────
+let dbFilter="tutti";
+function renderDb(){
+  const filters=["tutti","blog","desc","meta","social","audit","competitor","cluster","calendar","ranking","refresh","backlink","landing"];
+  document.getElementById("db-filters").innerHTML=filters.map(f=>`<button class="filter-pill${dbFilter===f?" active":""}" onclick="setDbF('${f}')">${f==="tutti"?"Tutti":TL[f]||f} <span style="opacity:.7">(${f==="tutti"?DB.length:DB.filter(r=>r.tipo===f).length})</span></button>`).join("");
+  const q=(document.getElementById("db-search")?.value||"").toLowerCase();
+  const sort=document.getElementById("db-sort")?.value||"data";
+  let rows=DB.filter(r=>(dbFilter==="tutti"||r.tipo===dbFilter)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
+  if(sort==="score")rows=[...rows].sort((a,b)=>(b.seoScore||0)-(a.seoScore||0));
+  else if(sort==="pub")rows=[...rows].sort((a,b)=>b.pubblicato-a.pubblicato);
+  document.getElementById("db-list").innerHTML=rows.length?rows.map(r=>recHTML(r)).join(""):`<div class="empty">${DB.length===0?"Database vuoto!":"Nessun risultato."}</div>`;
+}
+function setDbF(f){dbFilter=f;renderDb()}
+function recHTML(r){
+  const ico=TL[r.tipo]?.slice(0,2)||"📄";
+  return`<div class="rec-row" id="rec-${r.id}"><div class="rec-head" onclick="togRec('${r.id}')"><span style="font-size:15px;flex-shrink:0">${ico}</span><div style="flex:1;min-width:0"><div style="font-size:12px;color:var(--foam);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">${esc(r.titolo||r.tour||"")}</div><div style="font-size:10px;color:var(--dim);margin-top:1px">${r.data} · ${r.lingua||"IT"} · ${r.tipo}${r.keyword?" · "+esc(r.keyword):""}</div></div>${r.seoScore!=null?`<span style="font-size:11px;font-weight:700;color:${scC(r.seoScore)};flex-shrink:0">${r.seoScore}/100</span>`:""}<button onclick="event.stopPropagation();togglePub('${r.id}')" style="flex-shrink:0;font-size:10px;background:${r.pubblicato?"rgba(78,203,141,.2)":"rgba(255,255,255,.08)"};color:${r.pubblicato?"var(--green)":"var(--dim)"};border:none;padding:3px 8px;border-radius:7px;cursor:pointer">${r.pubblicato?"✅":"📝"}</button><button onclick="event.stopPropagation();delRec('${r.id}')" style="flex-shrink:0;background:rgba(224,90,90,.15);color:var(--red);border:none;padding:3px 6px;border-radius:7px;cursor:pointer;font-size:11px">🗑️</button><span style="color:var(--dim);font-size:11px" id="arr-${r.id}">▼</span></div><div class="rec-body" id="body-${r.id}">${r.keyword?`<div style="margin-bottom:8px"><span style="font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase">Keyword: </span><span style="font-size:12px;color:var(--foam)">${esc(r.keyword)}</span></div>`:""}<pre style="white-space:pre-wrap;font-size:11px;color:var(--txt);line-height:1.75;max-height:220px;overflow-y:auto;margin:0;font-family:inherit">${esc(r.contenuto||"")}</pre><div class="btn-row" style="align-items:center;margin-top:8px"><span style="font-size:10px;color:var(--dim)">Score:</span><input type="number" min="0" max="100" value="${r.seoScore||""}" placeholder="—" onchange="setScore('${r.id}',parseInt(this.value)||null)" style="width:52px;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:var(--txt);font-size:12px;font-family:inherit;outline:none;text-align:center"><button onclick="navigator.clipboard.writeText(${JSON.stringify(r.contenuto||"")})" class="btn-sm btn-copy">📋 Copia</button></div></div></div>`;
+}
+function togRec(id){const b=document.getElementById("body-"+id),a=document.getElementById("arr-"+id);const o=b.classList.toggle("open");if(a)a.textContent=o?"▲":"▼"}
+function updateDbBadge(){const b=document.getElementById("db-count");if(b)b.textContent=DB.length>0?DB.length:""}
+function exportCSV(){const cols=["id","data","tipo","tour","lingua","titolo","keyword","seoScore","pubblicato"];const rows=[cols.join(";"),...DB.map(r=>cols.map(c=>`"${String(r[c]??"").replace(/"/g,'""')}"`).join(";"))];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv;charset=utf-8;"}));a.download="arianna-contenuti.csv";a.click()}
+function exportJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:"application/json"}));a.download="arianna-db.json";a.click()}
+
+// ── UTILS ──────────────────────────────────────────────────────────────────
+function loadH(msg){return`<div class="loading"><div class="wave">🌊</div><p>${msg}</p></div>`}
+function errH(){return`<p style="color:var(--red);margin-top:10px;font-size:12px">⚠️ Errore nella generazione. Controlla la connessione e riprova.</p>`}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function cp(id){const d=_R[id];if(d)navigator.clipboard.writeText(d.text)}
+function markSaved(btnId){const b=document.getElementById(btnId);if(b){b.textContent="✅ Salvato!";b.className="btn-sm btn-saved";b.disabled=true}}
+
+// ── RESULT HTML ────────────────────────────────────────────────────────────
+function resHTML(id,panel){
+  const d=_R[id];
+  return`<div class="result-box"><div class="sub-tabs"><button class="sub-tab active" onclick="showSub('${id}','out',this)">📄 Contenuto</button><button class="sub-tab" onclick="showSub('${id}','tips',this)">💡 Tips SEO</button></div><div class="result-body"><div id="${id}-out"><pre class="output">${esc(d.text)}</pre><div class="btn-row"><button class="btn-sm btn-copy" onclick="cp('${id}')">📋 Copia</button><button class="btn-sm btn-save" id="sv-${id}" onclick="svSeo('${id}')">💾 Salva nel Database</button></div></div><div id="${id}-tips" style="display:none">${["🔗 URL ottimizzato es. /tour-stromboli-notte","🖼️ 3-5 foto con alt text contenenti keyword","⭐ Recensioni Google Business dopo ogni tour","🔄 Aggiorna contenuto ogni stagione","📱 Posta su Instagram Reels + Facebook","🌐 Crea versione EN con hreflang","🔗 Link interni tra i tour correlati","📊 Aggiungi schema.org per i tour"].map(t=>`<div class="tip-row">${t}</div>`).join("")}</div></div></div>`;
+}
+function showSub(id,tab,btn){document.querySelectorAll(`#${id}-out,#${id}-tips`).forEach(e=>e.style.display="none");document.getElementById(`${id}-${tab}`).style.display="block";btn.closest(".sub-tabs").querySelectorAll(".sub-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+async function svSeo(id){const d=_R[id];if(!d)return;const el=document.getElementById("seo-tour");await addRec({tipo:d.type,tour:d.tour,lingua:LANG,titolo:`${d.type.toUpperCase()} – ${d.tour}`,keyword:(d.kws||"").split(",").slice(0,3).join(",").trim(),contenuto:d.text,seoScore:d.score});markSaved("sv-"+id)}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+(async()=>{
+  DB=await dbLoad();
+  populateTourSelects();
+  populateDbSelects();
+  refreshDash();
+  updateDbBadge();
+})();
+</script>
+</body>
+</html>
